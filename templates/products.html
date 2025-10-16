@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"> Products</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <!-- Chap tarafdagi ro‘yxat -->
+        <div class="col-md-4 mb-4">
+            <ul class="list-group shadow-sm">
+              <li class="list-group-item active text-center fw-bold"> Products List</li>
+              {% for i in pro %}
+              <li class="list-group-item">
+                <strong>{{ i.product_name }}</strong><br>
+                <small class="text-muted">{{ i.unit_price }}</small>
+                  <small class="text-muted">{{ i.discounted }}</small>
+              </li>
+              {% empty %}
+              <li class="list-group-item">No products available</li>
+              {% endfor %}
+            </ul>
+        </div>
+
+        <!-- O‘ng tarafdagi kartalar -->
+        <div class="col-md-8">
+            <div class="row">
+                {% for i in pro %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <img src="https://picsum.photos/400/250?random={{ forloop.counter }}" class="card-img-top rounded-top" alt="Category Image">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">{{ i.product }}</h5>
+                            <p class="card-text text-muted">{{ i.unit_price }}</p>
+                            <p class="card-text text-muted">{{ i.discounted }}</p>
+                            <a href="#" class="btn btn-outline-primary w-100">View Details</a>
+                        </div>
+                        <div class="card-footer text-end small text-secondary">
+                            ID: {{ i.product_id }}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No categories found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
